@@ -8,7 +8,7 @@ class Janela (QMainWindow):
 
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
-        self.titulo = "Primeira Janela"
+        self.titulo = "Janela Principal"
         self.carregar_janela()
 
 
