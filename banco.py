@@ -4,17 +4,19 @@ import os
 
 load_dotenv()
 
-conexao = mysql.connector.connect(
+def conectar():
+    conexao = mysql.connector.connect(
     host=os.getenv("DB_HOST"),
     port=int(os.getenv("DB_PORT", "3306")),
     user=os.getenv("DB_USER"),
     password=os.getenv("DB_PASSWORD"),
     database=os.getenv("DB_NAME"),
-)
+    )
 
-cursor = conexao.cursor()
+    return conexao
 
-cursor.close()
-conexao.close()
-
+if __name__ == "__main__":
+    conexao = conectar()
+    print(conexao.is_connected())
+    conexao.close()
 
