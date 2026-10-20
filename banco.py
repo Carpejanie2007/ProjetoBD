@@ -1,6 +1,7 @@
 import mysql.connector
 from dotenv import load_dotenv
 import os
+import bcrypt
 
 load_dotenv()
 
@@ -14,13 +15,21 @@ def conectar():
 
     return conexao
 
+def transformar_hash(senha):
+    senha_hash = bcrypt.hashpw(senha.encode(), bcrypt.gensalt(12))
+    senha_hash = senha_hash.decode()                           #Transforma a senha em hash
+    return senha_hash
+
 def salvar_usuario(usuario, senha):
+    senha_hash = transformar_hash(senha)
     conexao = conectar()
     cursor = conexao.cursor()
+
+
     try:
         comando = "INSERT INTO usuarios_criados (usuario, senha) VALUES (%s,%s)"
 
-        cursor.execute(comando, (usuario, senha))
+        cursor.execute(comando, (usuario, senha_hash))
         conexao.commit()
     finally:
         cursor.close()
@@ -45,4 +54,3 @@ def salvar_usuario(usuario, senha):
 
 if __name__ == "__main__":
     salvar_usuario("Pedro", "Pepe123")
-
