@@ -15,6 +15,8 @@ class Janela (QMainWindow):
     def carregar_janela(self):
         self.setWindowTitle(self.titulo)
         self.show()
+
+    
   
 
 app = QApplication(sys.argv)

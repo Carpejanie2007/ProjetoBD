@@ -1,0 +1,10 @@
+
+CREATE DATABASE IF NOT EXISTS usuarios;
+
+USE usuarios;
+CREATE TABLE IF NOT EXISTS usuarios_criados(
+    id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    usuario VARCHAR(20) NOT NULL UNIQUE,
+    senha VARCHAR(250) NOT NULL
+);
+    
