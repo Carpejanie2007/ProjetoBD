@@ -16,6 +16,7 @@ class Janela (QMainWindow):
         self.setWindowTitle(self.titulo)
         self.show()
   
+    
 
 app = QApplication(sys.argv)
 j = Janela()
