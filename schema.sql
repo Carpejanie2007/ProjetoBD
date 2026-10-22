@@ -7,4 +7,6 @@ CREATE TABLE IF NOT EXISTS usuarios_criados(
     usuario VARCHAR(20) NOT NULL UNIQUE,
     senha VARCHAR(250) NOT NULL
 );
+
+
     

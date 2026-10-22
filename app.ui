@@ -17,30 +17,11 @@
    <string notr="true">background-color: rgb(170, 255, 255);</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QLineEdit" name="campo_nome">
-    <property name="geometry">
-     <rect>
-      <x>60</x>
-      <y>80</y>
-      <width>241</width>
-      <height>31</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">background-color: rgb(88, 113, 255);</string>
-    </property>
-    <property name="text">
-     <string/>
-    </property>
-    <property name="placeholderText">
-     <string>Insira seu nome: </string>
-    </property>
-   </widget>
    <widget class="QLabel" name="titulo">
     <property name="geometry">
      <rect>
-      <x>60</x>
-      <y>20</y>
+      <x>200</x>
+      <y>30</y>
       <width>411</width>
       <height>31</height>
      </rect>
@@ -54,42 +35,50 @@
      <string>Programa para o Backend e o Mysql</string>
     </property>
    </widget>
-   <widget class="QLineEdit" name="campo_senha">
+   <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
-      <x>60</x>
-      <y>140</y>
-      <width>241</width>
-      <height>31</height>
+      <x>310</x>
+      <y>110</y>
+      <width>181</width>
+      <height>51</height>
      </rect>
     </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
     <property name="styleSheet">
-     <string notr="true">background-color: rgb(88, 113, 255);</string>
+     <string notr="true">background-color: rgb(255, 0, 0);</string>
     </property>
     <property name="text">
-     <string/>
-    </property>
-    <property name="echoMode">
-     <enum>QLineEdit::Password</enum>
-    </property>
-    <property name="placeholderText">
-     <string>Insira sua senha: </string>
+     <string>Logar</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="botao_enviar">
+   <widget class="QPushButton" name="pushButton_2">
     <property name="geometry">
      <rect>
-      <x>130</x>
+      <x>310</x>
       <y>200</y>
-      <width>93</width>
-      <height>28</height>
+      <width>181</width>
+      <height>51</height>
      </rect>
     </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
     <property name="styleSheet">
+<<<<<<< HEAD
      <string notr="true">background-color: rgb(48, 48, 182);</string>
+=======
+     <string notr="true">background-color: rgb(85, 0, 127);</string>
+>>>>>>> a8be987e66aee25f97a13257c2d2abf1d93fa1c1
     </property>
     <property name="text">
-     <string>Enviar</string>
+     <string>Cadastrar</string>
     </property>
    </widget>
   </widget>

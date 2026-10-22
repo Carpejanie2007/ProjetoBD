@@ -17,7 +17,7 @@ def conectar():
 
 def transformar_hash(senha):
     senha_hash = bcrypt.hashpw(senha.encode(), bcrypt.gensalt(12))
-    senha = senha_hash.decode()                           #Transforma a senha em hash
+    senha = senha_hash.decode()                           
     return senha_hash
 
 def salvar_usuario(usuario, senha):
@@ -34,7 +34,7 @@ def salvar_usuario(usuario, senha):
         cursor.close()
         conexao.close()
 
-def logar_usuario(senha_hash,senha_digitada):
+def verificar_senha(senha_hash,senha_digitada):
 
     senha_bytes = senha_digitada.encode('utf-8')
     hash_bytes = senha_hash.encode('utf-8')
@@ -42,7 +42,41 @@ def logar_usuario(senha_hash,senha_digitada):
     return bcrypt.checkpw(senha_bytes, hash_bytes)
 
 
+def verificar_login(usuario_digitado, senha_digitada):
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    try:
+        comando = "SELECT senha FROM usuarios_criados WHERE usuario = %s "
+        cursor.execute(comando, (usuario_digitado,))
+        linha = cursor.fetchone()
+
+        if linha is None:
+            return False
+
+        senha_hash = linha[0]
+        verificacao = verificar_senha(senha_hash, senha_digitada)
+        return verificacao
+        
+
+    finally:
+        cursor.close()
+        conexao.close()
+
+
+
+# def logar_usuario(verificar_usuario, verificar_senha):
+#     if verificar_usuario and verificar_senha == True:
+#         return "Entrando..."
+#     return "Usuário ou senha errado!"
+
+
+    
+
+
 if __name__ == "__main__":
-    salvar_usuario("Pedro", "Pepe123")
+   a=verificar_login("Pedro", "Pepe13")
+   print(a)
+   
 
     

@@ -16,11 +16,13 @@ class Janela (QMainWindow):
         self.setWindowTitle(self.titulo)
         self.show()
 
+    def botao_cadastrar(self):
+        self.
     
-  
-
+    
 app = QApplication(sys.argv)
 j = Janela()
 sys.exit(app.exec_())
+
 
 
