@@ -47,7 +47,7 @@ def verificar_login(usuario_digitado, senha_digitada):
     cursor = conexao.cursor()
 
     try:
-        comando = "SELECT senha FROM usuarios_criados WHERE usuario = %s "
+        comando = "SELECT senha FROM usuarios_criados WHERE usuario = %s "         #verifica se o usuario é true ou nao
         cursor.execute(comando, (usuario_digitado,))
         linha = cursor.fetchone()
 
@@ -55,23 +55,13 @@ def verificar_login(usuario_digitado, senha_digitada):
             return False
 
         senha_hash = linha[0]
-        verificacao = verificar_senha(senha_hash, senha_digitada)
+        verificacao = verificar_senha(senha_hash, senha_digitada)       #verifica a senha transformada se é true ou nao
         return verificacao
         
 
     finally:
         cursor.close()
         conexao.close()
-
-
-
-# def logar_usuario(verificar_usuario, verificar_senha):
-#     if verificar_usuario and verificar_senha == True:
-#         return "Entrando..."
-#     return "Usuário ou senha errado!"
-
-
-    
 
 
 if __name__ == "__main__":
