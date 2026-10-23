@@ -71,7 +71,11 @@
      </font>
     </property>
     <property name="styleSheet">
+<<<<<<< HEAD
+     <string notr="true">background-color: rgb(48, 48, 182);</string>
+=======
      <string notr="true">background-color: rgb(85, 0, 127);</string>
+>>>>>>> a8be987e66aee25f97a13257c2d2abf1d93fa1c1
     </property>
     <property name="text">
      <string>Cadastrar</string>
