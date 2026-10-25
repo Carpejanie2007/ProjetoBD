@@ -41,10 +41,10 @@ class Ui_Cadastro(object):
         self.botao_cadastrar.setStyleSheet("background-color: rgb(0, 0, 255);\n"
 "color: rgb(255, 255, 255);")
         self.botao_cadastrar.setObjectName("botao_cadastrar")
-        self.pushButton = QtWidgets.QPushButton(self.centralwidget)
-        self.pushButton.setGeometry(QtCore.QRect(30, 20, 93, 28))
-        self.pushButton.setStyleSheet("background-color: rgb(255, 0, 0);")
-        self.pushButton.setObjectName("pushButton")
+        self.voltar_cadastro = QtWidgets.QPushButton(self.centralwidget)
+        self.voltar_cadastro.setGeometry(QtCore.QRect(30, 20, 93, 28))
+        self.voltar_cadastro.setStyleSheet("background-color: rgb(255, 0, 0);")
+        self.voltar_cadastro.setObjectName("voltar_cadastro")
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(MainWindow)
         self.menubar.setGeometry(QtCore.QRect(0, 0, 800, 26))
@@ -64,7 +64,7 @@ class Ui_Cadastro(object):
         self.nome_cadastro_input.setPlaceholderText(_translate("MainWindow", "Insira seu nome"))
         self.senha_cadastro_input.setPlaceholderText(_translate("MainWindow", "Insira sua senha"))
         self.botao_cadastrar.setText(_translate("MainWindow", "Cadastrar"))
-        self.pushButton.setText(_translate("MainWindow", "<- Voltar"))
+        self.voltar_cadastro.setText(_translate("MainWindow", "<- Voltar"))
 
 
 if __name__ == "__main__":
