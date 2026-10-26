@@ -3,7 +3,7 @@ from PyQt5.QtWidgets import QApplication, QMainWindow, QWidget, QTabWidget, QVBo
 from application_main import Ui_MainWindow
 from application_cadastro import Ui_Cadastro
 from application_login import Ui_Login
-from banco import verificar_login
+from banco import verificar_login,salvar_usuario
 
 
     
@@ -41,10 +41,22 @@ class TelaCadastro(QMainWindow):
         self.ui_cadastro.setupUi(self)
         self.janela_principal = janela_principal 
         self.ui_cadastro.voltar_cadastro.clicked.connect(self.botao_voltar)
+        self.ui_cadastro.botao_cadastrar.clicked.connect(self.botao_enviar)
 
     def botao_voltar(self):
         self.janela_principal.show() 
         self.close() 
+
+    def botao_enviar(self):
+        try:
+            nome_inserido_cadastro = self.ui_cadastro.nome_cadastro_input.text()
+            senha_inserida_cadastro = self.ui_cadastro.senha_cadastro_input.text()
+            salvamento = salvar_usuario(nome_inserido_cadastro, senha_inserida_cadastro)
+            print(salvamento)
+        except Exception as e:
+            print(e)
+
+
 
 class TelaLogin(QMainWindow):
     def __init__(self, janela_principal):
@@ -65,7 +77,7 @@ class TelaLogin(QMainWindow):
             nome_inserido = self.ui_login.input_login_nome.text()
             senha_inserido = self.ui_login.input_login_senha.text()
             verificar = verificar_login(nome_inserido,senha_inserido)
-            print(verificar)
+            print("Login concluido!")
         except Exception as e:
             print(e)
 
