@@ -3,7 +3,7 @@ from PyQt5.QtWidgets import QApplication, QMainWindow, QWidget, QTabWidget, QVBo
 from application_main import Ui_MainWindow
 from application_cadastro import Ui_Cadastro
 from application_login import Ui_Login
-from banco import verificar_login,salvar_usuario
+from banco import verificar_login,salvar_usuario, verificacao_campos
 
 
     
@@ -48,11 +48,19 @@ class TelaCadastro(QMainWindow):
         self.close() 
 
     def botao_enviar(self):
+        nome_inserido_cadastro = self.ui_cadastro.nome_cadastro_input.text()
+        senha_inserida_cadastro = self.ui_cadastro.senha_cadastro_input.text()
+
+        if not verificacao_campos(nome_inserido_cadastro, senha_inserida_cadastro):
+            self.ui_cadastro.label_resultado.setText("O campo nome deve ser somente letras e a senha deve ter mais de 6 caracteres!")
+            return False
+        
         try:
-            nome_inserido_cadastro = self.ui_cadastro.nome_cadastro_input.text()
-            senha_inserida_cadastro = self.ui_cadastro.senha_cadastro_input.text()
             salvamento = salvar_usuario(nome_inserido_cadastro, senha_inserida_cadastro)
-            print(salvamento)
+            if salvamento:
+                self.ui_cadastro.label_resultado.setText("Usuário cadastrado com sucesso!")
+            else:
+                self.ui_cadastro.label_resultado.setText("Falha ao cadastrar usuário! Esse usuário ja existe!")
         except Exception as e:
             print(e)
 
@@ -77,9 +85,13 @@ class TelaLogin(QMainWindow):
             nome_inserido = self.ui_login.input_login_nome.text()
             senha_inserido = self.ui_login.input_login_senha.text()
             verificar = verificar_login(nome_inserido,senha_inserido)
-            print("Login concluido!")
+            if verificar:
+                self.ui_login.label_resultado.setText("Usuário logado com sucesso!")
+            else:
+                self.ui_login.label_resultado.setText("Falha ao logar usuário!")
         except Exception as e:
             print(e)
+
 
             
 

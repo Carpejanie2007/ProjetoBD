@@ -21,7 +21,23 @@ def transformar_hash(senha):
     senha = senha_hash.decode()                           
     return senha_hash
 
+
+def verificacao_campos(usuario, senha):
+    if usuario.isalpha() and len(senha) > 6:
+            print("Sucesso nos campos!")
+            return True
+    else:
+        return False
+
+
+
+
 def salvar_usuario(usuario, senha):
+    campos_verificados = verificacao_campos(usuario, senha)
+
+    if not campos_verificados:
+        return False
+    
     senha_hash = transformar_hash(senha)
     conexao = conectar()
     cursor = conexao.cursor()
@@ -31,9 +47,15 @@ def salvar_usuario(usuario, senha):
 
         cursor.execute(comando, (usuario, senha_hash))
         conexao.commit()
+        return True
+
+    except mysql.connector.IntegrityError as e:
+        return False
+    
     finally:
         cursor.close()
         conexao.close()
+    
 
 def verificar_senha(senha_hash,senha_digitada):
 
@@ -66,7 +88,7 @@ def verificar_login(usuario_digitado, senha_digitada):
 
 
 if __name__ == "__main__":
-   a=verificar_login("Pedro", "Pepe13")
+   a = salvar_usuario("Perro", "Pepe143")
    print(a)
    
 

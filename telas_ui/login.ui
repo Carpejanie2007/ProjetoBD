@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
+ <class>Ui_Login</class>
+ <widget class="QMainWindow" name="Ui_Login">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -63,6 +63,9 @@
     <property name="styleSheet">
      <string notr="true">background-color: rgb(85, 255, 0);</string>
     </property>
+    <property name="echoMode">
+     <enum>QLineEdit::Password</enum>
+    </property>
     <property name="placeholderText">
      <string>Insira a senha:</string>
     </property>
@@ -98,6 +101,19 @@ color: rgb(255, 255, 255);</string>
     </property>
     <property name="text">
      <string>&lt;-Voltar</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_resultado">
+    <property name="geometry">
+     <rect>
+      <x>294</x>
+      <y>436</y>
+      <width>211</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
     </property>
    </widget>
   </widget>

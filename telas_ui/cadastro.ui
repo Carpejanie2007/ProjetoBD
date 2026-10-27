@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
+ <class>Ui_Cadastro</class>
+ <widget class="QMainWindow" name="Ui_Cadastro">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -66,8 +66,16 @@ background-color: rgb(170, 255, 255);</string>
       <height>22</height>
      </rect>
     </property>
+    <property name="font">
+     <font>
+      <stylestrategy>PreferAntialias</stylestrategy>
+     </font>
+    </property>
     <property name="styleSheet">
      <string notr="true">background-color: rgb(85, 255, 255);</string>
+    </property>
+    <property name="echoMode">
+     <enum>QLineEdit::Password</enum>
     </property>
     <property name="placeholderText">
      <string>Insira sua senha</string>
@@ -90,7 +98,7 @@ color: rgb(255, 255, 255);</string>
      <string>Cadastrar</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="pushButton">
+   <widget class="QPushButton" name="voltar_cadastro">
     <property name="geometry">
      <rect>
       <x>30</x>
@@ -104,6 +112,19 @@ color: rgb(255, 255, 255);</string>
     </property>
     <property name="text">
      <string>&lt;- Voltar</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_resultado">
+    <property name="geometry">
+     <rect>
+      <x>130</x>
+      <y>410</y>
+      <width>511</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
     </property>
    </widget>
   </widget>

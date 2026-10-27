@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'cadastro.ui'
+# Form implementation generated from reading ui file 'telas_ui/cadastro.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #
@@ -12,13 +12,13 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 
 
 class Ui_Cadastro(object):
-    def setupUi(self, MainWindow):
-        MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(800, 600)
-        MainWindow.setLayoutDirection(QtCore.Qt.LeftToRight)
-        MainWindow.setStyleSheet("\n"
+    def setupUi(self, Ui_Cadastro):
+        Ui_Cadastro.setObjectName("Ui_Cadastro")
+        Ui_Cadastro.resize(800, 600)
+        Ui_Cadastro.setLayoutDirection(QtCore.Qt.LeftToRight)
+        Ui_Cadastro.setStyleSheet("\n"
 "background-color: rgb(170, 255, 255);")
-        self.centralwidget = QtWidgets.QWidget(MainWindow)
+        self.centralwidget = QtWidgets.QWidget(Ui_Cadastro)
         self.centralwidget.setObjectName("centralwidget")
         self.label = QtWidgets.QLabel(self.centralwidget)
         self.label.setGeometry(QtCore.QRect(220, 20, 351, 41))
@@ -34,7 +34,11 @@ class Ui_Cadastro(object):
         self.nome_cadastro_input.setObjectName("nome_cadastro_input")
         self.senha_cadastro_input = QtWidgets.QLineEdit(self.centralwidget)
         self.senha_cadastro_input.setGeometry(QtCore.QRect(170, 220, 441, 22))
+        font = QtGui.QFont()
+        font.setStyleStrategy(QtGui.QFont.PreferAntialias)
+        self.senha_cadastro_input.setFont(font)
         self.senha_cadastro_input.setStyleSheet("background-color: rgb(85, 255, 255);")
+        self.senha_cadastro_input.setEchoMode(QtWidgets.QLineEdit.Password)
         self.senha_cadastro_input.setObjectName("senha_cadastro_input")
         self.botao_cadastrar = QtWidgets.QPushButton(self.centralwidget)
         self.botao_cadastrar.setGeometry(QtCore.QRect(330, 320, 111, 71))
@@ -45,33 +49,37 @@ class Ui_Cadastro(object):
         self.voltar_cadastro.setGeometry(QtCore.QRect(30, 20, 93, 28))
         self.voltar_cadastro.setStyleSheet("background-color: rgb(255, 0, 0);")
         self.voltar_cadastro.setObjectName("voltar_cadastro")
-        MainWindow.setCentralWidget(self.centralwidget)
-        self.menubar = QtWidgets.QMenuBar(MainWindow)
+        self.label_resultado = QtWidgets.QLabel(self.centralwidget)
+        self.label_resultado.setGeometry(QtCore.QRect(130, 410, 511, 31))
+        self.label_resultado.setText("")
+        self.label_resultado.setObjectName("label_resultado")
+        Ui_Cadastro.setCentralWidget(self.centralwidget)
+        self.menubar = QtWidgets.QMenuBar(Ui_Cadastro)
         self.menubar.setGeometry(QtCore.QRect(0, 0, 800, 26))
         self.menubar.setObjectName("menubar")
-        MainWindow.setMenuBar(self.menubar)
-        self.statusbar = QtWidgets.QStatusBar(MainWindow)
+        Ui_Cadastro.setMenuBar(self.menubar)
+        self.statusbar = QtWidgets.QStatusBar(Ui_Cadastro)
         self.statusbar.setObjectName("statusbar")
-        MainWindow.setStatusBar(self.statusbar)
+        Ui_Cadastro.setStatusBar(self.statusbar)
 
-        self.retranslateUi(MainWindow)
-        QtCore.QMetaObject.connectSlotsByName(MainWindow)
+        self.retranslateUi(Ui_Cadastro)
+        QtCore.QMetaObject.connectSlotsByName(Ui_Cadastro)
 
-    def retranslateUi(self, MainWindow):
+    def retranslateUi(self, Ui_Cadastro):
         _translate = QtCore.QCoreApplication.translate
-        MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
-        self.label.setText(_translate("MainWindow", "Cadastro de usuários"))
-        self.nome_cadastro_input.setPlaceholderText(_translate("MainWindow", "Insira seu nome"))
-        self.senha_cadastro_input.setPlaceholderText(_translate("MainWindow", "Insira sua senha"))
-        self.botao_cadastrar.setText(_translate("MainWindow", "Cadastrar"))
-        self.voltar_cadastro.setText(_translate("MainWindow", "<- Voltar"))
+        Ui_Cadastro.setWindowTitle(_translate("Ui_Cadastro", "MainWindow"))
+        self.label.setText(_translate("Ui_Cadastro", "Cadastro de usuários"))
+        self.nome_cadastro_input.setPlaceholderText(_translate("Ui_Cadastro", "Insira seu nome"))
+        self.senha_cadastro_input.setPlaceholderText(_translate("Ui_Cadastro", "Insira sua senha"))
+        self.botao_cadastrar.setText(_translate("Ui_Cadastro", "Cadastrar"))
+        self.voltar_cadastro.setText(_translate("Ui_Cadastro", "<- Voltar"))
 
 
 if __name__ == "__main__":
     import sys
     app = QtWidgets.QApplication(sys.argv)
-    MainWindow = QtWidgets.QMainWindow()
+    Ui_Cadastro = QtWidgets.QMainWindow()
     ui = Ui_Cadastro()
-    ui.setupUi(MainWindow)
-    MainWindow.show()
+    ui.setupUi(Ui_Cadastro)
+    Ui_Cadastro.show()
     sys.exit(app.exec_())
