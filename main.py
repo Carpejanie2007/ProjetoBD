@@ -1,8 +1,8 @@
 import sys
 from PyQt5.QtWidgets import QApplication, QMainWindow, QWidget, QTabWidget, QVBoxLayout, QPushButton, QLabel
-from application_main import Ui_MainWindow
-from application_cadastro import Ui_Cadastro
-from application_login import Ui_Login
+from applications.application_main import Ui_MainWindow
+from applications.application_cadastro import Ui_Cadastro
+from applications.application_login import Ui_Login
 from banco import verificar_login,salvar_usuario, verificacao_campos
 
 
